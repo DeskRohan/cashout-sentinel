@@ -1,0 +1,2 @@
+# Risk Engine (Prompt 7 completes/verifies this)
+Explainable weighted rule/feature engine — NOT a trained ML model, and labelled as such in UI/docs. Score 0-100 with reason codes. Rules: rapid layering, mule-chain hops, fan-in, velocity, night hours, amount anomaly, repeat beneficiary, complaint linkage, ATM hotspot/proximity/24x7/recency. Weights and thresholds live in settings/global, editable by Admin; re-scoring recomputes from Firestore. Every rule gets a pytest unit test.

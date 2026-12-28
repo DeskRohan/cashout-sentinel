@@ -1,0 +1,19 @@
+atm_id,bank,name,city,lat,lng,is_24x7,type
+ATM-BLR-001,BankA,MG Road,Bengaluru,12.9756,77.6068,TRUE,ATM
+ATM-BLR-002,BankB,Indiranagar 100ft,Bengaluru,12.9784,77.6408,TRUE,ATM
+ATM-BLR-003,BankA,Koramangala 5th,Bengaluru,12.9352,77.6245,TRUE,ATM
+ATM-BLR-004,BankC,Whitefield Main,Bengaluru,12.9698,77.7500,FALSE,ATM
+ATM-BLR-005,BankB,Electronic City,Bengaluru,12.8452,77.6602,TRUE,ATM
+ATM-BLR-006,BankA,Yeshwanthpur,Bengaluru,13.0285,77.5400,TRUE,ATM
+ATM-BLR-007,BankC,HSR Layout 27th,Bengaluru,12.9116,77.6410,FALSE,ATM
+ATM-BLR-008,BankB,Majestic,Bengaluru,12.9770,77.5720,TRUE,ATM
+ATM-BLR-009,BankA,JP Nagar 6th,Bengaluru,12.9070,77.5850,TRUE,ATM
+ATM-BLR-010,BankC,Hebbal,Bengaluru,13.0450,77.5920,TRUE,ATM
+ATM-BLR-011,BankB,Marathahalli,Bengaluru,12.9590,77.6970,FALSE,ATM
+ATM-BLR-012,BankA,Peenya,Bengaluru,13.0300,77.5200,TRUE,AEPS
+ATM-BLR-013,BankC,Banashankari,Bengaluru,12.9150,77.5730,TRUE,ATM
+ATM-BLR-014,BankB,Kalasipalya,Bengaluru,12.9620,77.5740,TRUE,ATM
+ATM-BLR-015,BankA,KR Market,Bengaluru,12.9650,77.5770,TRUE,AEPS
+ATM-MYS-001,BankA,Devaraja Market,Mysuru,12.3100,76.6550,TRUE,ATM
+ATM-HUB-001,BankC,Hubballi Station,Hubballi,15.3500,75.1400,TRUE,ATM
+ATM-MLR-001,BankB,Mangaluru Central,Mangaluru,12.8700,74.8420,FALSE,ATM

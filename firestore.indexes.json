@@ -1,0 +1,12 @@
+{
+  "indexes": [
+    {"collectionGroup":"complaints","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"reportedAt","order":"DESCENDING"}]},
+    {"collectionGroup":"transactions","queryScope":"COLLECTION","fields":[{"fieldPath":"complaintId","order":"ASCENDING"},{"fieldPath":"txnAt","order":"ASCENDING"}]},
+    {"collectionGroup":"alerts","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"riskScore","order":"DESCENDING"}]},
+    {"collectionGroup":"alerts","queryScope":"COLLECTION","fields":[{"fieldPath":"assignedTo","order":"ASCENDING"},{"fieldPath":"status","order":"ASCENDING"}]},
+    {"collectionGroup":"riskScores","queryScope":"COLLECTION","fields":[{"fieldPath":"runId","order":"ASCENDING"},{"fieldPath":"score","order":"DESCENDING"}]},
+    {"collectionGroup":"withdrawals","queryScope":"COLLECTION","fields":[{"fieldPath":"linkedComplaintId","order":"ASCENDING"},{"fieldPath":"withdrawnAt","order":"ASCENDING"}]},
+    {"collectionGroup":"auditLogs","queryScope":"COLLECTION","fields":[{"fieldPath":"entity","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]}
+  ],
+  "fieldOverrides": []
+}

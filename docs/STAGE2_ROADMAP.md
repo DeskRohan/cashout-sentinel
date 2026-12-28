@@ -1,0 +1,2 @@
+# Stage 2 Roadmap — Java + SQL after 2-3 months (Prompt 20 completes this)
+Rebuild backend as Java Spring Boot + MySQL/PostgreSQL as the internship teaches Java/SQL/Spring Boot. Each Firestore collection maps to a SQL table; React frontend, CSV schemas, risk rules and testing checklists stay identical. Stage 1 choices easing migration: stable IDs, flat documents, service layer isolating Firestore calls, no Firebase-only logic scattered in UI.

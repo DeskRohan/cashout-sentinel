@@ -1,0 +1,2 @@
+# Security (Prompt 17 completes/verifies this)
+Deny-by-default Firestore Rules; RBAC via custom claims; masked accounts only; service-account key never in git; API keys stored hashed; rate limiting and request-size limits on ingestion; CSV formula-injection escaping on export; hosting security headers; dependency audit recorded here. Client-written audit entries prove app-level actions, not tamper-proof evidence — state limits honestly.

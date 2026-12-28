@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*service-account*.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+__pycache__/
+.venv/
+.pytest_cache/
+playwright-report/
+test-results/
+.DS_Store
