@@ -36,5 +36,15 @@ After 2–3 months (once Java/SQL/Spring Boot are learned), the backend will be 
    ```
    - Frontend URL: `http://localhost:5173`
 
+## First Admin Setup
+1. Create your first user in **Firebase Console > Authentication** (or in the local Auth Emulator UI at `http://localhost:4000/auth`).
+2. Run the trusted Admin SDK claim script (keep your service-account key outside the repo):
+   ```powershell
+   $env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\to\service-account.json"
+   node scripts/set-admin-claim.mjs <uid-or-email> admin
+   ```
+   (For local Auth Emulator: set `$env:FIREBASE_AUTH_EMULATOR_HOST="localhost:9099"` and `$env:FIREBASE_PROJECT_ID="cashout-sentinel"` instead of `GOOGLE_APPLICATION_CREDENTIALS`.)
+3. Re-login in the web app so the new custom claim appears in your ID token.
+
 ## Honest Note
 Live NCRP, bank, and ATM feeds require an official data-sharing agreement with I4C/banks/NPCI. In Stage 1, data is ingested via CSV upload and API connectors designed to plug into live feeds later.

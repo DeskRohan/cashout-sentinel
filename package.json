@@ -1,0 +1,7 @@
+{
+  "name": "cashout-sentinel-root",
+  "private": true,
+  "scripts": {
+    "test:all": "npx firebase-tools emulators:exec --only auth,firestore \"npm --prefix frontend test && npx --prefix frontend vitest run --dir ../tests/rules\""
+  }
+}

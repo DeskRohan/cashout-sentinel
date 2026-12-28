@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #F7F6F0;
+    color: #1A1F1C;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1F3D2B;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.topo-bg {
+  background-color: #F7F6F0;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 Q 30 40 60 60 T 120 60' fill='none' stroke='%23E3E0D5' stroke-width='1'/%3E%3Cpath d='M0 30 Q 30 10 60 30 T 120 30' fill='none' stroke='%23E3E0D5' stroke-width='0.8'/%3E%3Cpath d='M0 90 Q 30 70 60 90 T 120 90' fill='none' stroke='%23E3E0D5' stroke-width='0.8'/%3E%3C/svg%3E");
+}

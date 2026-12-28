@@ -1,11 +1,14 @@
-"""CashOut Sentinel scoring service — starter (Prompt 1: health only).
+"""CashOut Sentinel scoring service.
 Stateless compute only: verifies Firebase ID tokens, reads/writes Firestore
 via Admin SDK. No separate database."""
-import os
-import firebase_admin
-from firebase_admin import firestore
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+
+from .admin_routes import router as admin_router
+from .auth import get_firestore_client
+from .evaluation_routes import router as evaluation_router
+from .ingest_routes import router as ingest_router
+from .scoring_routes import router as scoring_router
 
 app = FastAPI(title="CashOut Sentinel Scoring Service")
 
@@ -22,22 +25,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-def _get_firestore_client():
-    if not firebase_admin._apps:
-        project_id = os.environ.get("FIREBASE_PROJECT_ID") or os.environ.get(
-            "GOOGLE_CLOUD_PROJECT"
-        )
-        options = {"projectId": project_id} if project_id else None
-        firebase_admin.initialize_app(options=options)
-    return firestore.client()
+app.include_router(admin_router)
+app.include_router(scoring_router)
+app.include_router(evaluation_router)
+app.include_router(ingest_router)
 
 
 @app.get("/health")
 def health():
     try:
-        db = _get_firestore_client()
-        # Real Firestore round-trip (emulator when FIRESTORE_EMULATOR_HOST is set)
+        db = get_firestore_client()
         list(db.collection("_health").limit(1).stream())
         return {"status": "ok", "firestore": "connected"}
     except Exception as exc:

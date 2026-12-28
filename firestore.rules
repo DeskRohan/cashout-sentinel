@@ -1,10 +1,152 @@
 rules_version = '2';
-// STARTER (Prompt 1-2): deny-by-default. Prompt 3 replaces this with role rules
-// reading request.auth.token.role (custom claim). Never deploy open rules.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return request.auth.token.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && role() == 'admin';
+    }
+
+    function isStaff() {
+      return isSignedIn() && (role() == 'admin' || role() == 'investigator');
+    }
+
+    function isBankOfficer() {
+      return isSignedIn() && role() == 'bankOfficer';
+    }
+
+    // Default deny
     match /{document=**} {
       allow read, write: if false;
+    }
+
+    // users/{uid}: admin full access; own profile readable & displayName/organisation editable; never client-writable role field
+    match /users/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create: if isAdmin() && !('role' in request.resource.data);
+      allow update: if (isAdmin() || (isSignedIn() && request.auth.uid == uid)) && !('role' in request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Public forms: anyone can create; only admin can read/update/delete
+    match /accessRequests/{reqId} {
+      allow create: if request.resource.data.status == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /supportMessages/{msgId} {
+      allow create: if request.resource.data.status == 'open';
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /userPreferences/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /notifications/{notifId} {
+      allow read, update: if isSignedIn() && resource.data.recipientUid == request.auth.uid;
+      allow create: if isStaff();
+    }
+
+    // Core operational collections
+    match /complaints/{complaintId} {
+      allow read: if isSignedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /transactions/{txnId} {
+      allow read: if isSignedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /atmLocations/{atmId} {
+      allow read: if isSignedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /withdrawals/{withdrawalId} {
+      allow read: if isSignedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    function isLegalAlertTransition(oldStatus, newStatus) {
+      return ((oldStatus == 'new' || oldStatus == 'open') && newStatus == 'acknowledged')
+        || (oldStatus == 'acknowledged' && (newStatus == 'assigned' || newStatus == 'escalated' || newStatus == 'resolved'))
+        || (oldStatus == 'assigned' && (newStatus == 'escalated' || newStatus == 'resolved'))
+        || (oldStatus == 'escalated' && newStatus == 'resolved');
+    }
+
+    // alerts: signed-in read; strict state machine on update
+    match /alerts/{alertId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isAdmin();
+      allow update: if (
+        isStaff()
+        && isLegalAlertTransition(resource.data.status, request.resource.data.status)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'assignedTo', 'updatedAt',
+          'acknowledgedAt', 'acknowledgedBy',
+          'assignedAt', 'assignedBy',
+          'escalatedAt', 'escalatedBy',
+          'resolvedAt', 'resolvedBy'
+        ])
+      ) || (
+        isBankOfficer()
+        && (resource.data.status == 'new' || resource.data.status == 'open')
+        && request.resource.data.status == 'acknowledged'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'acknowledgedAt', 'acknowledgedBy'])
+      );
+    }
+
+    // alertNotes: admin/investigator/bankOfficer create with authorUid == uid; immutable
+    match /alertNotes/{noteId} {
+      allow read: if isSignedIn();
+      allow create: if (isStaff() || isBankOfficer())
+        && request.resource.data.authorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // imports: admin/investigator create with importedBy == uid; immutable
+    match /imports/{importId} {
+      allow read: if isSignedIn();
+      allow create: if isStaff()
+        && request.resource.data.importedBy == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // auditLogs: append-only, actorUid == uid
+    match /auditLogs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // settings: signed-in read, admin write
+    match /settings/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // apiKeys: admin only
+    match /apiKeys/{keyId} {
+      allow read, write: if isAdmin();
+    }
+
+    // riskScores: signed-in read, client writes denied (Admin SDK scoring service only)
+    match /riskScores/{scoreId} {
+      allow read: if isSignedIn();
+      allow write: if false;
     }
   }
 }
